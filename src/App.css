@@ -1,0 +1,429 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+:root {
+  --primary: #ff7a00;
+  --primary-dark: #e56c00;
+  --background: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --text-main: #ffffff;
+  --text-muted: #b5b5b5;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: black;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.input-group input:focus {
+  outline: 2px solid var(--primary);
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+.auth-page{
+  display: flex;
+  justify-content: center;
+}
+
+/* Containers for auth, create product, signup */
+.auth-container,
+.create-container,
+.login-container,
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  padding: 20px;
+}
+
+/* Cards */
+.auth-card,
+.create-card,
+.login-card,
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  background: #020617;
+  padding: 36px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 255, 255, 0.15);
+  text-align: center;
+}
+
+/* Titles */
+.auth-card h2,
+.create-card h2,
+.signup-card h2 {
+  color: #67e8f9;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle,
+.create-subtitle,
+.signup-subtitle {
+  color: #cbd5f5;
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* Text fields */
+.auth-card .MuiTextField-root,
+.create-card .MuiTextField-root,
+.signup-card .MuiTextField-root {
+  margin-bottom: 20px;
+  background: white !important;
+  border-radius: 14px;
+}
+
+.auth-card .MuiInputBase-input,
+.create-card .MuiInputBase-input,
+.signup-card .MuiInputBase-input {
+  color: black !important;
+}
+
+.auth-card .MuiInputLabel-root,
+.create-card .MuiInputLabel-root,
+.signup-card .MuiInputLabel-root {
+  color: #333 !important;
+}
+
+/* Error text */
+.auth-error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+/* File input */
+.file-input {
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  border: 1px solid #67e8f9;
+}
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-top: 12px;
+  background: #ff7a00;
+  color: black;
+}
+
+.btn-primary:hover {
+  background: #e56c00;
+  transform: scale(0.98);
+}
+
+/* Products Page */
+.products-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.page-title {
+  color: #ff7a00;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #111;
+  width: 220px;
+  height: 100%;
+  padding: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Products grid/list */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.products-grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.products-grid.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Product Card */
+.product-card {
+  width: 260px;
+  background: #020617;
+  border-radius: 16px;
+  padding: 15px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 255, 255, 0.25);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  color: #67e8f9;
+}
+
+.product-card p {
+  color: #cbd5f5;
+}
+
+.MuiPagination-root {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.fade-in {
+  animation: fade 0.4s ease-in-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form layouts */
+.create-form,
+.login-form,
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  padding: 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  background: #020617;
+  padding: 36px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 255, 255, 0.15);
+  text-align: center;
+}
+
+.signup-card h2 {
+  color: #67e8f9;
+  margin-bottom: 6px;
+}
+
+.signup-subtitle {
+  color: #cbd5f5;
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+.signup-card .MuiTextField-root {
+  margin-bottom: 20px;
+  background: white !important;
+  border-radius: 14px;
+}
+
+.signup-card .MuiInputBase-input {
+  color: black !important;
+}
+
+.signup-card .MuiInputLabel-root {
+  color: #333 !important;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-top: 12px;
+  background: #ff7a00;
+  color: black;
+}
+
+.btn-primary:hover {
+  background: #e56c00;
+  transform: scale(0.98);
+}
+.product-description {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+  margin: 6px 0;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.product-price {
+  color: #67e8f9;
+  font-weight: bold;
+}
+
+.product-size {
+  color: #94a3b8;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.btn-add-cart {
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+  color: black !important;
+  font-weight: bold;
+}
+
+.btn-add-cart:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+.nav-user {
+  margin-left: 10px;
+  font-weight: bold;
+  color: #67e8f9;
+}
+
+.logout {
+  background: transparent;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: #e74c3c;
+  color: white;
+}
